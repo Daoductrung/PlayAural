@@ -133,8 +133,8 @@ class BastaOptions(GameOptions):
     rounds: int = option_field(
         IntOption(
             default=5,
-            min_value=1,
-            max_value=10,
+            min_val=1,
+            max_val=10,
             label="basta-option-rounds",
             prompt="basta-option-rounds-prompt",
             change_msg="basta-option-rounds-changed",
@@ -144,8 +144,8 @@ class BastaOptions(GameOptions):
     seconds: int = option_field(
         IntOption(
             default=90,
-            min_value=30,
-            max_value=180,
+            min_val=30,
+            max_val=180,
             label="basta-option-seconds",
             prompt="basta-option-seconds-prompt",
             change_msg="basta-option-seconds-changed",
@@ -154,17 +154,38 @@ class BastaOptions(GameOptions):
     )
 
 
+@dataclass
 @register_game
 class BastaGame(Game):
     name = "Basta"
     type = "basta"
     category = "misc"
+
+    @classmethod
+    def get_name(cls):
+        return "Basta"
+
+    @classmethod
+    def get_type(cls):
+        return "basta"
+
+    @classmethod
+    def get_category(cls):
+        return "misc"
+
+    @classmethod
+    def get_min_players(cls):
+        return 2
+
+    @classmethod
+    def get_max_players(cls):
+        return 8
     min_players = 2
     max_players = 8
     options_class = BastaOptions
     player_class = BastaPlayer
-    players: list[BastaPlayer]
-    options: BastaOptions
+    players: list[BastaPlayer] = field(default_factory=list)
+    options: BastaOptions = field(default_factory=BastaOptions)
     phase: str = "waiting"
     round: int = 0
     letter: str = ""
@@ -213,6 +234,27 @@ class BastaGame(Game):
         key = "basta-music-on" if self.options.music else "basta-music-off"
         return Localization.get(locale, key)
 
+    def _broadcast_personal_l(self, key, params_fn, buffer="game"):
+        for player in self.get_active_players():
+            user = self.get_user(player)
+            if user is not None:
+                user.speak_l(key, buffer=buffer, **params_fn(user.locale))
+
+    def refresh_action_menus(self):
+        for player in self.get_active_players():
+            self.refresh_menus(player)
+
+    def setup_keybinds(self):
+        for i, category in enumerate(CATEGORIES):
+            self.define_keybind(str(i + 1), Localization.get("en", f"basta-category-{category}"), [f"answer_{i}"], state=KeybindState.ACTIVE)
+        self.define_keybind("b", Localization.get("en", "basta-call"), ["call_basta"], state=KeybindState.ACTIVE)
+        self.define_keybind("j", Localization.get("en", "basta-challenge-action"), ["challenge"], state=KeybindState.ACTIVE)
+        self.define_keybind("v", Localization.get("en", "basta-vote-action"), ["vote"], state=KeybindState.ACTIVE)
+        self.define_keybind("f", Localization.get("en", "basta-finish-judging-action"), ["finish_judging"], state=KeybindState.ACTIVE)
+        self.define_keybind("c", Localization.get("en", "basta-status-action"), ["check_status"], state=KeybindState.ACTIVE, include_spectators=True)
+        self.define_keybind("s", Localization.get("en", "basta-scores-action"), ["scores"], state=KeybindState.ACTIVE, include_spectators=True)
+        self.define_keybind("r", Localization.get("en", "basta-rules-action"), ["rules"], state=KeybindState.ACTIVE, include_spectators=True)
+
     def create_turn_action_set(self, player):
         actions = []
         for index, category in self.active_categories():
@@ -221,13 +263,11 @@ class BastaGame(Game):
                     id=f"answer_{index}",
                     label=f"basta-category-{category}",
                     handler="_action_answer",
-                    visibility=Visibility.OWNER_ONLY,
                     input_request=EditboxInput(
                         prompt=f"basta-prompt-{category}",
                         default=lambda player, index=index: self._answer_at(player, index),
                     ),
-                    keybind=KeybindState(key=str(index + 1)),
-                    show_in_actions_menu=True,
+                    show_in_actions_menu=True, is_enabled=None, is_hidden=None,
                 )
             )
         actions.append(
@@ -235,8 +275,7 @@ class BastaGame(Game):
                 id="call_basta",
                 label="basta-call",
                 handler="_action_call_basta",
-                keybind=KeybindState(key="b"),
-                show_in_actions_menu=True,
+                show_in_actions_menu=True, is_enabled=None, is_hidden=None,
             )
         )
         actions.append(
@@ -244,14 +283,12 @@ class BastaGame(Game):
                 id="challenge",
                 label="basta-challenge-action",
                 handler="_action_challenge",
-                visibility=Visibility.OWNER_ONLY,
                 input_request=MenuInput(
                     prompt="basta-judge-challenge-prompt",
                     options="_challenge_options",
                     option_label="_challenge_option_label",
                 ),
-                keybind=KeybindState(key="j"),
-                show_in_actions_menu=True,
+                show_in_actions_menu=True, is_enabled=None, is_hidden=None,
             )
         )
         actions.append(
@@ -259,14 +296,12 @@ class BastaGame(Game):
                 id="vote",
                 label="basta-vote-action",
                 handler="_action_vote",
-                visibility=Visibility.OWNER_ONLY,
                 input_request=MenuInput(
                     prompt="basta-judge-vote-prompt",
                     options="_vote_options",
                     option_label="_vote_option_label",
                 ),
-                keybind=KeybindState(key="v"),
-                show_in_actions_menu=True,
+                show_in_actions_menu=True, is_enabled=None, is_hidden=None,
             )
         )
         actions.append(
@@ -274,8 +309,7 @@ class BastaGame(Game):
                 id="finish_judging",
                 label="basta-finish-judging-action",
                 handler="_action_finish_judging",
-                keybind=KeybindState(key="f"),
-                show_in_actions_menu=True,
+                show_in_actions_menu=True, is_enabled=None, is_hidden=None,
             )
         )
         actions.append(
@@ -283,8 +317,7 @@ class BastaGame(Game):
                 id="check_status",
                 label="basta-status-action",
                 handler="_action_check_status",
-                keybind=KeybindState(key="c"),
-                show_in_actions_menu=True,
+                show_in_actions_menu=True, is_enabled=None, is_hidden=None,
             )
         )
         actions.append(
@@ -292,8 +325,7 @@ class BastaGame(Game):
                 id="scores",
                 label="basta-scores-action",
                 handler="_action_scores",
-                keybind=KeybindState(key="s"),
-                show_in_actions_menu=True,
+                show_in_actions_menu=True, is_enabled=None, is_hidden=None,
             )
         )
         actions.append(
@@ -301,11 +333,13 @@ class BastaGame(Game):
                 id="rules",
                 label="basta-rules-action",
                 handler="_action_rules",
-                keybind=KeybindState(key="r"),
-                show_in_actions_menu=True,
+                show_in_actions_menu=True, is_enabled=None, is_hidden=None,
             )
         )
-        return ActionSet(actions=actions)
+        action_set = ActionSet(name='turn')
+        for action in actions:
+            action_set.add(action)
+        return action_set
 
     def _complete(self, player):
         return all(
@@ -325,7 +359,7 @@ class BastaGame(Game):
                 user.speak_l("basta-answer-expired")
             return
         player.pending_round = 0
-        index = int(action.id.rsplit("_", 1)[1])
+        index = int(action.rsplit("_", 1)[1])
         if index >= self.category_count():
             return
         while len(player.answers) < len(CATEGORIES):
@@ -378,7 +412,7 @@ class BastaGame(Game):
             seconds = max(0, self.judging_ticks // TICKS_PER_SECOND)
         standings = ", ".join(
             f"{p.name}: {p.total_points}"
-            for p in sorted(self.active(), key=lambda p: -p.total_points)
+            for p in sorted(self.get_active_players(), key=lambda p: -p.total_points)
         )
         user.speak_l(
             "basta-status",
@@ -398,7 +432,7 @@ class BastaGame(Game):
         user = self.get_user(player)
         if not user:
             return
-        for ranked in sorted(self.active(), key=lambda p: -p.total_points):
+        for ranked in sorted(self.get_active_players(), key=lambda p: -p.total_points):
             user.speak_l(
                 "basta-standing", player=ranked.name, points=ranked.total_points
             )
@@ -419,15 +453,15 @@ class BastaGame(Game):
     # Judge phase -------------------------------------------------------
     def _host_player(self):
         host_name = getattr(self, "host", None)
-        for player in self.active():
+        for player in self.get_active_players():
             if player.name == host_name:
                 return player
-        active = self.active()
+        active = self.get_active_players()
         return active[0] if active else None
 
     def _challengeable(self, player):
         options = []
-        for target in self.active():
+        for target in self.get_active_players():
             if target.id == player.id:
                 continue
             for index, _category in self.active_categories():
@@ -447,7 +481,7 @@ class BastaGame(Game):
 
     def _challenge_option_label(self, player, value):
         target_id, _, index_text = value.partition(":")
-        target = next((p for p in self.active() if p.id == target_id), None)
+        target = next((p for p in self.get_active_players() if p.id == target_id), None)
         if target is None or not index_text.isdigit():
             return value
         index = int(index_text)
@@ -466,7 +500,7 @@ class BastaGame(Game):
             and self.pending_target_id != host.id
         ):
             return [host]
-        return [p for p in self.active() if p.id != self.pending_challenger_id]
+        return [p for p in self.get_active_players() if p.id != self.pending_challenger_id]
 
     def _vote_options(self, player):
         if self.phase != "judging" or self.pending_challenger_id is None:
@@ -492,7 +526,7 @@ class BastaGame(Game):
         if player.id in self.challenged_by or value not in self._challengeable(player):
             return False
         target_id, _, index_text = value.partition(":")
-        target = next((p for p in self.active() if p.id == target_id), None)
+        target = next((p for p in self.get_active_players() if p.id == target_id), None)
         if target is None:
             return False
         index = int(index_text)
@@ -502,7 +536,7 @@ class BastaGame(Game):
         self.votes = {}
         self.challenged_by.append(player.id)
         self.play_sound("game_basta/review.ogg")
-        self.broadcast_personal_l(
+        self._broadcast_personal_l(
             "basta-judge-challenge",
             lambda locale: {
                 "challenger": player.name,
@@ -540,8 +574,8 @@ class BastaGame(Game):
     def _resolve_challenge(self):
         if self.pending_challenger_id is None:
             return
-        challenger = next((p for p in self.active() if p.id == self.pending_challenger_id), None)
-        target = next((p for p in self.active() if p.id == self.pending_target_id), None)
+        challenger = next((p for p in self.get_active_players() if p.id == self.pending_challenger_id), None)
+        target = next((p for p in self.get_active_players() if p.id == self.pending_target_id), None)
         index = self.pending_category
         reject_votes = sum(1 for v in self.votes.values() if v == "reject")
         accept_votes = sum(1 for v in self.votes.values() if v == "accept")
@@ -559,7 +593,7 @@ class BastaGame(Game):
                     self.challenge_adjustments.get(challenger.id, 0) - CHALLENGE_BONUS
                 )
                 key = "basta-judge-accepted"
-            self.broadcast_personal_l(
+            self._broadcast_personal_l(
                 key,
                 lambda locale: {
                     "challenger": challenger.name,
@@ -594,7 +628,9 @@ class BastaGame(Game):
 
     # Game flow ---------------------------------------------------------
     def on_start(self):
-        for player in self.active():
+        if not hasattr(self, "pending_actions"):
+            self.pending_actions = {}
+        for player in self.get_active_players():
             player.total_points = 0
             player.round_points = 0
             player.basta_calls = 0
@@ -605,7 +641,7 @@ class BastaGame(Game):
         self.winner_ids = []
         if self.options.music:
             self.play_music(MUSIC_PATH)
-        self.broadcast_personal_l(
+        self._broadcast_personal_l(
             "basta-game-start",
             lambda locale: {
                 "rounds": self.options.rounds,
@@ -621,7 +657,7 @@ class BastaGame(Game):
 
     def _start_round(self):
         if self.round >= self.options.rounds:
-            self._finish_game()
+            self._finish()
             return
         self.round += 1
         available = [letter for letter in LETTERS if letter not in self.used_letters]
@@ -640,7 +676,7 @@ class BastaGame(Game):
         self.pending_target_id = None
         self.pending_category = -1
         self.votes = {}
-        for player in self.active():
+        for player in self.get_active_players():
             player.answers = [""] * len(CATEGORIES)
             player.round_points = 0
             player.pending_round = 0
@@ -665,7 +701,7 @@ class BastaGame(Game):
         if caller is not None:
             caller.basta_calls += 1
             self.play_sound("game_basta/basta.ogg")
-            self.broadcast_personal_l(
+            self._broadcast_personal_l(
                 "basta-player-called",
                 lambda locale: {"player": caller.name},
                 buffer="game",
@@ -675,7 +711,7 @@ class BastaGame(Game):
             self.broadcast_l("basta-time-up", buffer="game")
         if self.options.judge != "off" and any(
             valid_answer(self._answer_at(player, index), self.letter)
-            for player in self.active()
+            for player in self.get_active_players()
             for index, _category in self.active_categories()
         ):
             self.phase = "judging"
@@ -685,11 +721,11 @@ class BastaGame(Game):
                 buffer="game",
                 seconds=JUDGING_TICKS // TICKS_PER_SECOND,
             )
-            for player in self.active():
+            for player in self.get_active_players():
                 for index, category in self.active_categories():
                     answer = self._answer_at(player, index).strip()
                     if answer:
-                        self.broadcast_personal_l(
+                        self._broadcast_personal_l(
                             "basta-judge-answer",
                             lambda locale, category=category, player=player, answer=answer: {
                                 "player": player.name,
@@ -706,7 +742,7 @@ class BastaGame(Game):
         self.phase = "review"
         self.review_ticks = REVIEW_TICKS
         counts = {}
-        for player in self.active():
+        for player in self.get_active_players():
             for index, _category in self.active_categories():
                 if f"{player.id}:{index}" in self.invalidated:
                     continue
@@ -714,7 +750,7 @@ class BastaGame(Game):
                 if valid_answer(answer, self.letter):
                     key = (index, normalize_answer(answer))
                     counts[key] = counts.get(key, 0) + 1
-        for player in self.active():
+        for player in self.get_active_players():
             points = self.challenge_adjustments.get(player.id, 0)
             for index, category in self.active_categories():
                 answer = self._answer_at(player, index).strip()
@@ -726,7 +762,7 @@ class BastaGame(Game):
                     answer_points = 100 if counts.get(key, 0) == 1 else 50
                     player.valid_answers += 1
                 points += answer_points
-                self.broadcast_personal_l(
+                self._broadcast_personal_l(
                     "basta-result-player",
                     lambda locale, category=category, player=player, answer=answer, answer_points=answer_points: {
                         "player": player.name,
@@ -738,7 +774,7 @@ class BastaGame(Game):
                 )
             player.round_points = points
             player.total_points += points
-            self.broadcast_personal_l(
+            self._broadcast_personal_l(
                 "basta-round-total-player",
                 lambda locale, player=player: {
                     "player": player.name,
@@ -747,7 +783,7 @@ class BastaGame(Game):
                 },
                 buffer="game",
             )
-        for ranked in sorted(self.active(), key=lambda p: -p.total_points):
+        for ranked in sorted(self.get_active_players(), key=lambda p: -p.total_points):
             self.broadcast_l(
                 "basta-standing",
                 buffer="game",
@@ -757,11 +793,11 @@ class BastaGame(Game):
         self.play_sound("game_basta/review.ogg")
         self.refresh_action_menus()
 
-    def _finish_game(self):
+    def _finish(self):
         self.phase = "finished"
         if self.options.music:
             self.stop_music()
-        active = self.active()
+        active = self.get_active_players()
         best = max((p.total_points for p in active), default=0)
         self.winner_ids = [p.id for p in active if p.total_points == best]
         winners = [p.name for p in active if p.id in self.winner_ids]
@@ -777,7 +813,7 @@ class BastaGame(Game):
                 player=ranked.name,
                 points=ranked.total_points,
             )
-        self.broadcast_personal_l(
+        self._broadcast_personal_l(
             "basta-final-summary",
             lambda locale: {
                 "mode": self._mode_label(locale),
@@ -787,12 +823,12 @@ class BastaGame(Game):
             buffer="game",
         )
         self.refresh_action_menus()
-        self.end_game()
+        self._finish_game(self.build_game_result())
 
     def on_tick(self):
         if self.phase in ("waiting", "finished"):
             return
-        for player in self.active():
+        for player in self.get_active_players():
             pending = self.pending_actions.get(player.id, "")
             if pending.startswith("answer_") and not player.pending_round:
                 player.pending_round = self.round
@@ -815,7 +851,7 @@ class BastaGame(Game):
                 self._start_round()
 
     def _bot_tick(self):
-        for player in self.active():
+        for player in self.get_active_players():
             if not player.is_bot or self.phase != "answering":
                 continue
             player.bot_next_tick -= 1
@@ -833,7 +869,7 @@ class BastaGame(Game):
                 self._close_round(player)
 
     def _bot_judge_tick(self):
-        for player in self.active():
+        for player in self.get_active_players():
             if not player.is_bot or self.phase != "judging":
                 continue
             if self.pending_challenger_id is not None:
@@ -848,7 +884,7 @@ class BastaGame(Game):
         return None
 
     def build_game_result(self):
-        active = self.active()
+        active = self.get_active_players()
         scores = {p.name: p.total_points for p in active}
         winner = next((p for p in active if p.id in self.winner_ids), None)
         return GameResult(

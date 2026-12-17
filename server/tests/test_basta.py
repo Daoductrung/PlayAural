@@ -70,7 +70,7 @@ def test_modes_and_menu_actions():
     for mode, count in (("express", 4), ("classic", 6), ("expert", 8)):
         game = make_game(start=True, rounds=1, seconds=30, mode=mode)
         assert game.category_count() == count
-        actions = game.create_turn_action_set(game.players[0]).actions
+        actions = game.create_turn_action_set(game.players[0])._actions.values()
         ids = [a.id for a in actions]
         assert f"answer_{count - 1}" in ids
         assert f"answer_{count}" not in ids
@@ -78,7 +78,7 @@ def test_modes_and_menu_actions():
             assert action_id in ids
         assert all(a.show_in_actions_menu for a in actions)
     expert = make_game(start=True, rounds=1, seconds=30, mode="expert")
-    assert expert.active_categories()[-2:] == ["color", "verb"]
+    assert expert.active_categories()[-2:] == [(6, "color"), (7, "verb")]
 
 
 def test_answer_validation_and_basta_scoring():

@@ -1,22 +1,46 @@
-\*\*Basta\*\*
+\*\*باستا\*\*
 
-Basta is a simultaneous word game for 2 to 8 players. Everyone answers the same six categories with words beginning with the same letter: name, animal, food, place, object, and profession.
+باستا بازی هم‌زمان واژه‌ها برای 2 تا 8 بازیکن است. همه به دسته‌های یکسان با واژه‌هایی که با یک حرف شروع می‌شوند پاسخ می‌دهند.
 
-\*\*Gameplay\*\*
+\*\*حالت‌ها\*\*
 
-Each round announces a letter and starts the timer. Choose a category, write your answer, and repeat until all six are complete. Answers are private until the round closes. The first player to complete all six may call \*\*Basta!\*\*, closing the round for everyone. If nobody calls Basta, the round closes when time expires.
+\* \*\*سریع:\*\* 4 دسته: نام، حیوان، غذا و مکان.
+\* \*\*کلاسیک:\*\* 6 دسته: نام، حیوان، غذا، مکان، شیء و شغل. پیش‌فرض.
+\* \*\*حرفه‌ای:\*\* 8 دسته: دسته‌های کلاسیک به‌علاوه رنگ و فعل.
 
-\*\*Scoring\*\*
+\*\*روند بازی\*\*
 
-A valid answer nobody else wrote scores 100 points. A valid repeated answer scores 50. A blank or invalid answer scores 0. Answers must begin with the round letter; accents are ignored when comparing answers. After the configured rounds, the highest total wins. Equal highest totals tie.
+هر دور حرفی اعلام می‌شود و زمان آغاز می‌گردد. دسته‌ای برگزینید، پاسخ بنویسید و تا کامل شدن همه تکرار کنید. پاسخ‌ها تا پایان دور خصوصی‌اند. نخستین بازیکنی که همه دسته‌ها را کامل کند می‌تواند بگوید \*\*باستا!\*\* و دور را ببندد. اگر کسی نگوید، دور با پایان زمان بسته می‌شود.
 
-\*\*Options\*\*
+\*\*داور\*\*
 
-\* \*\*Rounds:\*\* 1 to 10, default 5.
-\* \*\*Seconds per round:\*\* 30 to 180, default 90.
+\* \*\*رأی:\*\* هر بازیکن می‌تواند به یک پاسخ اعتراض کند؛ همه جز معترض برای پذیرش یا رد رأی می‌دهند.
+\* \*\*میزبان:\*\* میزبان تصمیم می‌گیرد مگر اینکه خودش مورد اعتراض باشد.
+\* \*\*خاموش:\*\* امتیاز فوراً حساب می‌شود.
 
-\*\*Shortcuts\*\*
+اعتراض موفق پاسخ را رد می‌کند و 25 امتیاز می‌دهد؛ اعتراض ناموفق پاسخ را نگه می‌دارد و 25 امتیاز کم می‌کند. میزبان می‌تواند داوری را زودتر تمام کند.
 
-\* \*\*B:\*\* Call Basta after completing all six categories.
-\* \*\*C:\*\* Check round, letter, time, and standings.
-\* \*\*S:\*\* Check scores.
+\*\*امتیازدهی\*\*
+
+پاسخ معتبر یکتا 100 امتیاز، تکراری 50 و خالی یا نامعتبر 0 است. پاسخ‌ها باید با حرف دور شروع شوند؛ نشانه‌ها در مقایسه نادیده گرفته می‌شوند. بیشترین مجموع برنده است و مجموع‌های برابر مساوی‌اند. صفحه پایانی رتبه‌بندی، دفعات گفتن باستا، پاسخ‌های معتبر، اعتراض‌های برنده و منوی نهایی را نشان می‌دهد.
+
+\*\*گزینه‌ها\*\*
+
+\* \*\*حالت:\*\* سریع، کلاسیک یا حرفه‌ای.
+\* \*\*داور:\*\* رأی، میزبان یا خاموش. پیش‌فرض رأی.
+\* \*\*موسیقی:\*\* موسیقی پس‌زمینه روشن یا خاموش. پیش‌فرض روشن.
+\* \*\*دورها:\*\* 1 تا 10، پیش‌فرض 5.
+\* \*\*ثانیه در هر دور:\*\* 30 تا 180، پیش‌فرض 90.
+
+\*\*منو و میانبرها\*\*
+
+همه کنش‌ها در منوی کنش‌ها هستند.
+
+\* \*\*1-8:\*\* دسته‌های حالت.
+\* \*\*B:\*\* گفتن باستا پس از کامل کردن همه.
+\* \*\*J:\*\* داور: اعتراض به پاسخ.
+\* \*\*V:\*\* داور: رأی دادن.
+\* \*\*F:\*\* داور: پایان داوری (میزبان).
+\* \*\*C:\*\* وضعیت: دور، حرف، زمان، مرحله، حالت، داور، پاسخ‌ها و رتبه‌بندی.
+\* \*\*S:\*\* امتیازها.
+\* \*\*R:\*\* قوانین.

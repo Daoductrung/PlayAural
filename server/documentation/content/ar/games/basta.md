@@ -1,22 +1,46 @@
-\*\*Basta\*\*
+\*\*باستا\*\*
 
-Basta is a simultaneous word game for 2 to 8 players. Everyone answers the same six categories with words beginning with the same letter: name, animal, food, place, object, and profession.
+باستا لعبة كلمات متزامنة من 2 إلى 8 لاعبين. يجيب الجميع عن الفئات نفسها بكلمات تبدأ بالحرف نفسه.
 
-\*\*Gameplay\*\*
+\*\*الأوضاع\*\*
 
-Each round announces a letter and starts the timer. Choose a category, write your answer, and repeat until all six are complete. Answers are private until the round closes. The first player to complete all six may call \*\*Basta!\*\*, closing the round for everyone. If nobody calls Basta, the round closes when time expires.
+\* \*\*سريع:\*\* 4 فئات: اسم وحيوان وطعام ومكان.
+\* \*\*كلاسيكي:\*\* 6 فئات: اسم وحيوان وطعام ومكان وشيء ومهنة. الافتراضي.
+\* \*\*خبير:\*\* 8 فئات: الفئات الكلاسيكية مع لون وفعل.
 
-\*\*Scoring\*\*
+\*\*طريقة اللعب\*\*
 
-A valid answer nobody else wrote scores 100 points. A valid repeated answer scores 50. A blank or invalid answer scores 0. Answers must begin with the round letter; accents are ignored when comparing answers. After the configured rounds, the highest total wins. Equal highest totals tie.
+تعلن كل جولة حرفًا ويبدأ الوقت. اختر فئة واكتب إجابتك وكرر حتى تكمل كل الفئات. تبقى الإجابات خاصة حتى تغلق الجولة. يمكن لأول لاعب يكمل كل الفئات أن يقول \*\*باستا!\*\* فيغلق الجولة. إن لم يقلها أحد تغلق عند انتهاء الوقت.
 
-\*\*Options\*\*
+\*\*الحكم\*\*
 
-\* \*\*Rounds:\*\* 1 to 10, default 5.
-\* \*\*Seconds per round:\*\* 30 to 180, default 90.
+\* \*\*تصويت:\*\* يمكن لكل لاعب الطعن في إجابة واحدة؛ يصوت الجميع عدا الطاعن لقبولها أو رفضها.
+\* \*\*المضيف:\*\* يقرر المضيف إلا إذا كان هو المطعون فيه.
+\* \*\*بلا حكم:\*\* تُحسب النقاط فورًا.
 
-\*\*Shortcuts\*\*
+الطعن الناجح يرفض الإجابة ويمنح 25 نقطة؛ والفاشل يبقيها ويخصم 25. يمكن للمضيف إنهاء التحكيم مبكرًا.
 
-\* \*\*B:\*\* Call Basta after completing all six categories.
-\* \*\*C:\*\* Check round, letter, time, and standings.
-\* \*\*S:\*\* Check scores.
+\*\*النقاط\*\*
+
+الإجابة الصالحة الفريدة 100 نقطة والمكررة 50 والفارغة أو غير الصالحة 0. يجب أن تبدأ الإجابات بحرف الجولة؛ تُتجاهل الهمزات والعلامات عند المقارنة. يفوز أعلى مجموع وتتعادل المجاميع المتساوية. تعرض الشاشة النهائية الترتيب ومرات قول باستا والإجابات الصالحة والطعون الفائزة والقائمة النهائية.
+
+\*\*الخيارات\*\*
+
+\* \*\*الوضع:\*\* سريع أو كلاسيكي أو خبير.
+\* \*\*الحكم:\*\* تصويت أو مضيف أو بلا حكم. الافتراضي تصويت.
+\* \*\*الموسيقى:\*\* موسيقى الخلفية مشغلة أو مطفأة. الافتراضي مشغلة.
+\* \*\*الجولات:\*\* من 1 إلى 10، الافتراضي 5.
+\* \*\*الثواني لكل جولة:\*\* من 30 إلى 180، الافتراضي 90.
+
+\*\*القائمة والاختصارات\*\*
+
+كل الإجراءات في قائمة الإجراءات.
+
+\* \*\*1-8:\*\* فئات الوضع.
+\* \*\*B:\*\* قول باستا بعد إكمال الكل.
+\* \*\*J:\*\* الحكم: الطعن في إجابة.
+\* \*\*V:\*\* الحكم: التصويت.
+\* \*\*F:\*\* الحكم: إنهاء التحكيم (المضيف).
+\* \*\*C:\*\* الحالة: الجولة والحرف والوقت والمرحلة والوضع والحكم والإجابات والترتيب.
+\* \*\*S:\*\* النقاط.
+\* \*\*R:\*\* القواعد.

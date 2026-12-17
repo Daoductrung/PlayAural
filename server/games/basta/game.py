@@ -185,9 +185,9 @@ class BastaGame(Game):
     def prestart_validate(self):
         errors = []
         if not 1 <= self.options.rounds <= 10:
-            errors.append(("basta-error-rounds", {}))
+            errors.append(("basta-error-rounds", {"value": self.options.rounds, "min": 1, "max": 10}))
         if not 30 <= self.options.seconds <= 180:
-            errors.append(("basta-error-seconds", {}))
+            errors.append(("basta-error-seconds", {"value": self.options.seconds, "min": 30, "max": 180}))
         if self.options.mode not in MODE_CATEGORY_COUNT:
             errors.append(("basta-error-mode", {}))
         if self.options.judge not in ("off", "vote", "host"):
@@ -335,7 +335,7 @@ class BastaGame(Game):
         if not answer:
             player.answers[index] = ""
             if user:
-                user.speak_l("basta-answer-cleared", category=category)
+                user.speak_l("basta-answer-cleared", category=Localization.get(user.locale, f"basta-category-{category}"))
             self.refresh_action_menus()
             return
         if not valid_answer(answer, self.letter):

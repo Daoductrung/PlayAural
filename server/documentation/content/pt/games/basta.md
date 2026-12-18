@@ -1,46 +1,34 @@
 \*\*Basta\*\*
 
-Basta é um jogo simultâneo de palavras para 2 a 8 jogadores. Todos respondem às mesmas categorias com palavras que começam com a mesma letra.
-
-\*\*Modos\*\*
-
-\* \*\*Expresso:\*\* 4 categorias: nome, animal, comida e lugar.
-\* \*\*Clássico:\*\* 6 categorias: nome, animal, comida, lugar, objeto e profissão. Padrão.
-\* \*\*Especialista:\*\* 8 categorias: as clássicas mais cor e verbo.
+Basta é um jogo simultâneo de palavras para 2 a 8 jogadores. A cada rodada um jogador é o juiz, escolhido ao acaso, e não responde. Os demais completam as mesmas seis categorias com palavras que começam com a mesma letra: nome, animal, comida, lugar, objeto e profissão.
 
 \*\*Jogabilidade\*\*
 
-Cada rodada anuncia uma letra e inicia o tempo. Escolha uma categoria, escreva a resposta e repita até completar todas. As respostas ficam privadas até a rodada fechar. O primeiro a completar todas pode gritar \*\*Basta!\*\* e fechar a rodada. Se ninguém gritar, fecha quando o tempo acaba.
+Cada rodada anuncia uma letra, quem é o juiz e começa o tempo. As categorias estão em uma lista vertical: use seta para cima e para baixo para se mover uma a uma; esquerda e direita não mudam de categoria. Escolha uma categoria, escreva sua resposta e repita até completar as seis. Ao salvar, o jogo confirma quantas você tem e fica nessa categoria para você ouvir sua resposta; desça com a seta para baixo. As respostas são privadas até a rodada fechar. O primeiro jogador que completar as seis pode dizer \*\*Basta!\*\* e fechar a rodada para todos. Se ninguém disser basta, a rodada fecha quando o tempo acaba.
 
-\*\*Juiz\*\*
+\*\*O juiz\*\*
 
-\* \*\*Voto:\*\* cada jogador pode contestar uma resposta; todos exceto quem contesta votam aceitar ou rejeitar.
-\* \*\*Anfitrião:\*\* o anfitrião decide, salvo se for o contestado.
-\* \*\*Desligado:\*\* pontua imediatamente.
-
-Contestação vencida rejeita a resposta e dá 25 pontos; perdida mantém a resposta e tira 25. O anfitrião pode encerrar o julgamento cedo.
+Ao fechar, o juiz revisa as respostas categoria por categoria. O menu mostra a pergunta completa, por exemplo: «Você aceita «guerreiro» como palavra ou frase válida na categoria Profissão?». Abaixo estão os botões para aceitar ou rejeitar essa resposta; desça com a seta para baixo e pressione Enter. Se for uma resposta repetida, a pergunta avisa que os pontos serão divididos e quantos cada jogador receberá. Ao decidir, o veredito é anunciado e aparece a próxima pergunta. Não há dicionário: o juiz decide se a palavra é legítima no idioma da mesa. Um juiz bot reconhece palavras legítimas e rejeita palavras sem sentido; se um juiz humano não decidir a tempo, essa resposta é julgada automaticamente.
 
 \*\*Pontuação\*\*
 
-Resposta válida única vale 100 pontos, repetida 50, vazia ou inválida 0. As respostas devem começar com a letra da rodada; acentos são ignorados na comparação. Vence o maior total; totais iguais empatam. A tela final mostra classificação, gritos de Basta, respostas válidas, contestações vencidas e menu final.
+Uma resposta aceita que ninguém mais escreveu vale 100 pontos. Uma repetida aceita divide os 100 em partes iguais, sem decimais e o resto é descartado: entre 2 são 50 para cada um, entre 3 são 33 e entre 4 são 25. Uma rejeitada, vazia ou que não comece com a letra vale 0. Os acentos são ignorados ao comparar. O juiz não soma pontos na sua rodada.
 
 \*\*Opções\*\*
 
-\* \*\*Modo:\*\* expresso, clássico ou especialista.
-\* \*\*Juiz:\*\* voto, anfitrião ou desligado. Padrão voto.
-\* \*\*Música:\*\* música de fundo ligada ou desligada. Padrão ligada.
-\* \*\*Rodadas:\*\* 1 a 10, padrão 5.
-\* \*\*Segundos por rodada:\*\* 30 a 180, padrão 90.
+\* \*\*Modo de jogo:\*\* vencer por rodadas ou vencer por pontos.
+\* \*\*Rodadas:\*\* de 1 a 10, padrão 5 (modo por rodadas).
+\* \*\*Limite de pontos:\*\* de 100 a 10000, padrão 1000 (modo por pontos).
+\* \*\*Segundos por rodada:\*\* de 30 a 180, padrão 90.
 
-\*\*Menu e atalhos\*\*
+\*\*Atalhos\*\*
 
-Todas as ações estão no menu de ações.
+\* \*\*B:\*\* Dizer basta depois de completar as seis categorias.
+\* \*\*R:\*\* Ver o tempo restante da rodada.
+\* \*\*C:\*\* Ver rodada, letra, tempo, juiz e classificação.
+\* \*\*S:\*\* Ver pontuações.
 
-\* \*\*1-8:\*\* Categorias do modo.
-\* \*\*B:\*\* Gritar Basta após completar todas.
-\* \*\*J:\*\* Juiz: contestar uma resposta.
-\* \*\*V:\*\* Juiz: votar.
-\* \*\*F:\*\* Juiz: encerrar julgamento (anfitrião).
-\* \*\*C:\*\* Estado: rodada, letra, tempo, fase, modo, juiz, respostas e classificação.
-\* \*\*S:\*\* Pontuações.
-\* \*\*R:\*\* Regras.
+\*\*Modos de jogo\*\*
+
+\* \*\*Vencer por rodadas:\*\* jogam-se as rodadas escolhidas e vence quem venceu mais rodadas. Se empatar em rodadas vencidas, o total de pontos desempata.
+\* \*\*Vencer por pontos:\*\* jogam-se rodadas até alguém atingir o limite de pontos escolhido com vantagem única. Se empatar no topo ao atingir o limite, joga-se outra rodada.

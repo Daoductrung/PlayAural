@@ -1,46 +1,34 @@
 \*\*Basta\*\*
 
-Basta adalah permainan kata serentak untuk 2 sampai 8 pemain. Semua menjawab kategori yang sama dengan kata yang diawali huruf yang sama.
-
-\*\*Mode\*\*
-
-\* \*\*Ekspres:\*\* 4 kategori: nama, hewan, makanan, dan tempat.
-\* \*\*Klasik:\*\* 6 kategori: nama, hewan, makanan, tempat, benda, dan profesi. Default.
-\* \*\*Ahli:\*\* 8 kategori: kategori klasik ditambah warna dan kata kerja.
+Basta adalah permainan kata serentak untuk 2 sampai 8 pemain. Setiap ronde satu pemain menjadi juri, dipilih acak, dan tidak menjawab. Pemain lain melengkapi enam kategori yang sama dengan kata yang diawali huruf yang sama: nama, hewan, makanan, tempat, benda, dan profesi.
 
 \*\*Cara bermain\*\*
 
-Setiap ronde mengumumkan huruf dan memulai waktu. Pilih kategori, tulis jawaban, dan ulangi sampai semua selesai. Jawaban bersifat pribadi sampai ronde ditutup. Pemain pertama yang menyelesaikan semua kategori dapat menyerukan \*\*Basta!\*\* untuk menutup ronde. Jika tidak ada yang menyerukan, ronde ditutup saat waktu habis.
+Setiap ronde mengumumkan huruf, siapa jurinya, lalu waktu mulai. Kategori berupa daftar vertikal: gunakan panah atas dan bawah untuk berpindah satu per satu; kiri dan kanan tidak mengubah kategori. Pilih kategori, tulis jawabanmu, ulangi sampai keenamnya lengkap. Saat disimpan, permainan mengonfirmasi jumlahmu dan tetap di kategori itu agar kamu mendengar jawabanmu; turun dengan panah bawah ke kategori berikutnya. Jawaban bersifat pribadi sampai ronde ditutup. Pemain pertama yang melengkapi keenamnya boleh bilang \*\*Basta!\*\* dan menutup ronde untuk semua. Jika tidak ada yang bilang basta, ronde ditutup saat waktu habis.
 
 \*\*Juri\*\*
 
-\* \*\*Suara:\*\* setiap pemain dapat menantang satu jawaban; semua kecuali penantang memilih menerima atau menolak.
-\* \*\*Tuan rumah:\*\* tuan rumah memutuskan, kecuali jika ia yang ditantang.
-\* \*\*Mati:\*\* skor langsung dihitung.
-
-Tantangan yang berhasil menolak jawaban dan memberi 25 poin; yang gagal mempertahankan jawaban dan mengurangi 25. Tuan rumah dapat mengakhiri penjurian lebih awal.
+Saat ditutup, juri meninjau jawaban kategori demi kategori. Menu menampilkan pertanyaan lengkap, misalnya: "Apakah kamu menerima “prajurit” sebagai kata atau frasa yang sah dalam kategori Profesi?" Di bawahnya ada tombol untuk menerima atau menolak jawaban itu; turun dengan panah bawah lalu tekan Enter. Jika jawaban berulang, pertanyaan memperingatkan bahwa poin akan dibagi dan berapa yang diterima tiap pemain. Setelah tiap keputusan diumumkan, pertanyaan berikutnya muncul. Tidak ada kamus: juri memutuskan apakah kata itu sah dalam bahasa meja. Juri bot mengenali kata yang sah dan menolak kata yang tidak masuk akal; jika juri manusia tidak memutuskan tepat waktu, jawaban itu dinilai otomatis.
 
 \*\*Skor\*\*
 
-Jawaban sah yang unik bernilai 100 poin, yang berulang 50, kosong atau tidak sah 0. Jawaban harus diawali huruf ronde; aksen diabaikan saat membandingkan. Total tertinggi menang; total yang sama seri. Layar akhir menampilkan peringkat, seruan Basta, jawaban sah, tantangan yang dimenangkan, dan menu akhir.
+Jawaban diterima yang tidak ditulis orang lain bernilai 100 poin. Jawaban berulang yang diterima membagi 100 sama rata dalam poin bulat, sisanya dibuang: 2 pemain masing-masing 50, 3 pemain 33, 4 pemain 25. Jawaban ditolak, kosong, atau tidak diawali huruf ronde bernilai 0. Aksen diabaikan saat membandingkan. Juri tidak mendapat poin pada rondenya.
 
-\*\*Opsi\*\*
+\*\*Pilihan\*\*
 
-\* \*\*Mode:\*\* ekspres, klasik, atau ahli.
-\* \*\*Juri:\*\* suara, tuan rumah, atau mati. Default suara.
-\* \*\*Musik:\*\* musik latar hidup atau mati. Default hidup.
-\* \*\*Ronde:\*\* 1 sampai 10, default 5.
-\* \*\*Detik per ronde:\*\* 30 sampai 180, default 90.
+\* \*\*Mode permainan:\*\* menang per ronde atau menang per poin.
+\* \*\*Ronde:\*\* 1 sampai 10, bawaan 5 (mode ronde).
+\* \*\*Batas poin:\*\* 100 sampai 10000, bawaan 1000 (mode poin).
+\* \*\*Detik per ronde:\*\* 30 sampai 180, bawaan 90.
 
-\*\*Menu dan pintasan\*\*
+\*\*Pintasan\*\*
 
-Semua aksi ada di menu aksi.
+\* \*\*B:\*\* Bilang basta setelah melengkapi keenam kategori.
+\* \*\*R:\*\* Lihat sisa waktu ronde.
+\* \*\*C:\*\* Lihat ronde, huruf, waktu, juri, dan klasemen.
+\* \*\*S:\*\* Lihat skor.
 
-\* \*\*1-8:\*\* Kategori mode.
-\* \*\*B:\*\* Serukan Basta setelah menyelesaikan semua.
-\* \*\*J:\*\* Juri: tantang jawaban.
-\* \*\*V:\*\* Juri: memilih.
-\* \*\*F:\*\* Juri: akhiri penjurian (tuan rumah).
-\* \*\*C:\*\* Status: ronde, huruf, waktu, fase, mode, juri, jawaban, dan peringkat.
-\* \*\*S:\*\* Skor.
-\* \*\*R:\*\* Aturan.
+\*\*Mode permainan\*\*
+
+\* \*\*Menang per ronde:\*\* ronde yang dipilih dimainkan dan yang memenangkan ronde terbanyak menang. Total poin memecah seri ronde yang dimenangkan.
+\* \*\*Menang per poin:\*\* ronde berlanjut sampai seseorang mencapai batas poin yang dipilih dengan keunggulan unik. Seri di puncak saat mencapai batas memainkan ronde lain.

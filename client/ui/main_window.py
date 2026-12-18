@@ -3363,9 +3363,20 @@ class MainWindow(wx.Frame):
             index, text = args
             self.menu_list.Insert(text, index)
 
+        selected = self.menu_list.GetSelection()
         for op_type, *args in updates:
             index, text = args
-            self.menu_list.SetString(index, text)
+            if index == selected:
+                # Replacing the focused row (instead of SetString in
+                # place) makes the screen reader announce the new text
+                # immediately; an in-place change to the selected row
+                # is silent, so e.g. a just-saved Basta answer sounded
+                # unregistered until the next menu repaint.
+                self.menu_list.Delete(index)
+                self.menu_list.Insert(text, index)
+                self.menu_list.SetSelection(index)
+            else:
+                self.menu_list.SetString(index, text)
 
     def on_server_menu(self, packet):
         """Handle menu packet from server."""

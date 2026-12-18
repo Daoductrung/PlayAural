@@ -1,46 +1,37 @@
 \*\*Basta\*\*
 
-Basta is a simultaneous word game for 2 to 8 players. Everyone answers the same categories with words beginning with the same letter.
-
-\*\*Game modes\*\*
-
-\* \*\*Express:\*\* 4 categories: name, animal, food, and place.
-\* \*\*Classic:\*\* 6 categories: name, animal, food, place, object, and profession. This is the default.
-\* \*\*Expert:\*\* 8 categories: the classic categories plus color and verb.
+Basta is a simultaneous word game for 2 to 8 players. Each round one player is the judge, chosen at random, and does not answer. Everyone else completes the same six categories with words beginning with the same letter: name, animal, food, place, object, and profession.
 
 \*\*Gameplay\*\*
 
-Each round announces a letter and starts the timer. Choose a category, write your answer, and repeat until all categories are complete. Answers are private until the round closes. The first player to complete every category may call \*\*Basta!\*\*, closing the round for everyone. If nobody calls Basta, the round closes when time expires.
+When answers close, the judge reviews them category by category. The menu shows the full question, for example: "Do you accept “warrior” as a valid word or phrase in the Profession category?" Below it are the buttons to accept or reject that answer; move down and press Enter. If it is a repeated answer, the question warns that the points will be split and how many each player will receive. After each verdict is announced, the next question appears. There is no dictionary: the judge decides whether a word is legitimate in the table's language. A bot judge recognizes legitimate words and rejects nonsense; if a human judge does not rule in time, that answer is judged automatically.
 
-\*\*Judge\*\*
+\*\*The judge\*\*
 
-\* \*\*Vote:\*\* after answers close, each player may challenge one answer. Everyone except the challenger votes to accept or reject it.
-\* \*\*Host:\*\* the host decides challenges, unless the host is the challenged player.
-\* \*\*Off:\*\* answers are scored immediately.
-
-A successful challenge rejects the answer and gives the challenger 25 points. A failed challenge keeps the answer and costs the challenger 25 points. The host can finish judging early.
+\* \*\*B:\*\* Call Basta after completing all six categories.
+\* \*\*R:\*\* Check the remaining round time.
+\* \*\*C:\*\* Check round, letter, time, judge, and standings.
+\* \*\*S:\*\* Check scores.
 
 \*\*Scoring\*\*
 
-A valid answer nobody else wrote scores 100 points. A valid repeated answer scores 50. A blank or invalid answer scores 0. Answers must begin with the round letter; accents are ignored when comparing answers. After the configured rounds, the highest total wins. Equal highest totals tie. The final screen shows standings, Basta calls, valid answers, challenges won, and a final menu message.
+An accepted answer nobody else wrote scores 100 points. An accepted repeated answer splits the 100 equally in whole points, discarding any remainder: 50 each for 2 players, 33 each for 3, and 25 each for 4. A rejected, blank, or wrong-letter answer scores 0. Accents are ignored when comparing. The judge scores no points in their round.
 
 \*\*Options\*\*
 
-\* \*\*Mode:\*\* express, classic, or expert.
-\* \*\*Judge:\*\* vote, host, or off. Default vote.
-\* \*\*Music:\*\* background music on or off. Default on.
-\* \*\*Rounds:\*\* 1 to 10, default 5.
+\* \*\*Game mode:\*\* win by rounds or win by points.
+\* \*\*Rounds:\*\* 1 to 10, default 5 (rounds mode).
+\* \*\*Points limit:\*\* 100 to 10000, default 1000 (points mode).
 \* \*\*Seconds per round:\*\* 30 to 180, default 90.
 
-\*\*Menu and shortcuts\*\*
+\*\*Shortcuts\*\*
 
-Every action is in the actions menu.
-
-\* \*\*1-8:\*\* Answer categories available in the mode.
-\* \*\*B:\*\* Call Basta after completing all categories.
-\* \*\*J:\*\* Judge: challenge an answer.
-\* \*\*V:\*\* Judge: vote.
-\* \*\*F:\*\* Judge: finish judging (host).
-\* \*\*C:\*\* Check status: round, letter, time, phase, mode, judge, answers, and standings.
+\* \*\*B:\*\* Call Basta after completing all six categories.
+\* \*\*R:\*\* Check the remaining round time.
+\* \*\*C:\*\* Check round, letter, time, judge, and standings.
 \* \*\*S:\*\* Check scores.
-\* \*\*R:\*\* Hear the rules.
+
+\*\*Game modes\*\*
+
+\* \*\*Win by rounds:\*\* the chosen number of rounds is played and whoever won the most rounds wins. Total points break a tie in rounds won.
+\* \*\*Win by points:\*\* rounds continue until somebody reaches the chosen points limit with a unique lead. A tie at the top at the limit plays another round.

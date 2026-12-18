@@ -186,7 +186,7 @@ def test_timeout_and_finish_result():
     assert result.custom_data["judge"] == "off"
     assert result.custom_data["music"] is True
     assert result.custom_data["player_stats"]["Player1"]["valid_answers"] == 6
-    screen = "\n".join(game.format_end_screen("en"))
+    screen = "\n".join(game.format_end_screen(result, "en"))
     assert "Basta" in screen
     assert "valid answers" in screen
 

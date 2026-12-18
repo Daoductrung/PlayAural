@@ -184,6 +184,9 @@ class BastaGame(Game):
     max_players = 8
     options_class = BastaOptions
     player_class = BastaPlayer
+
+    def create_player(self, player_id: str, name: str, is_bot: bool = False) -> BastaPlayer:
+        return BastaPlayer(id=player_id, name=name, is_bot=is_bot)
     players: list[BastaPlayer] = field(default_factory=list)
     options: BastaOptions = field(default_factory=BastaOptions)
     phase: str = "waiting"
@@ -265,7 +268,7 @@ class BastaGame(Game):
                     handler="_action_answer",
                     input_request=EditboxInput(
                         prompt=f"basta-prompt-{category}",
-                        default=lambda player, index=index: self._answer_at(player, index),
+                        default=self._answer_at(player, index),
                     ),
                     show_in_actions_menu=True, is_enabled=None, is_hidden=None,
                 )
@@ -347,7 +350,7 @@ class BastaGame(Game):
             for index, _category in self.active_categories()
         )
 
-    def _action_answer(self, player, action, input_value=None):
+    def _action_answer(self, player, input_value=None, action=None):
         user = self.get_user(player)
         if self.phase != "answering":
             if user:
@@ -386,7 +389,7 @@ class BastaGame(Game):
             )
         self.refresh_action_menus()
 
-    def _action_call_basta(self, player, action, input_value=None):
+    def _action_call_basta(self, player, input_value=None, action=None):
         user = self.get_user(player)
         if self.phase != "answering":
             if user:
@@ -398,7 +401,7 @@ class BastaGame(Game):
             return
         self._close_round(player)
 
-    def _action_check_status(self, player, action, input_value=None):
+    def _action_check_status(self, player, input_value=None, action=None):
         user = self.get_user(player)
         if not user:
             return
@@ -428,7 +431,7 @@ class BastaGame(Game):
             standings=standings,
         )
 
-    def _action_scores(self, player, action, input_value=None):
+    def _action_scores(self, player, input_value=None, action=None):
         user = self.get_user(player)
         if not user:
             return
@@ -437,7 +440,7 @@ class BastaGame(Game):
                 "basta-standing", player=ranked.name, points=ranked.total_points
             )
 
-    def _action_rules(self, player, action, input_value=None):
+    def _action_rules(self, player, input_value=None, action=None):
         user = self.get_user(player)
         if user:
             user.speak_l(
@@ -514,7 +517,7 @@ class BastaGame(Game):
         locale = user.locale if user else "en"
         return Localization.get(locale, f"basta-judge-vote-{value}")
 
-    def _action_challenge(self, player, action, input_value=None):
+    def _action_challenge(self, player, input_value=None, action=None):
         if not self._start_challenge(player, input_value or ""):
             user = self.get_user(player)
             if user:
@@ -549,7 +552,7 @@ class BastaGame(Game):
         self.refresh_action_menus()
         return True
 
-    def _action_vote(self, player, action, input_value=None):
+    def _action_vote(self, player, input_value=None, action=None):
         if not self._cast_vote(player, input_value or ""):
             user = self.get_user(player)
             if user:
@@ -610,7 +613,7 @@ class BastaGame(Game):
         self.votes = {}
         self.refresh_action_menus()
 
-    def _action_finish_judging(self, player, action, input_value=None):
+    def _action_finish_judging(self, player, input_value=None, action=None):
         host = self._host_player()
         if self.phase != "judging" or host is None or player.id != host.id:
             user = self.get_user(player)
@@ -823,7 +826,7 @@ class BastaGame(Game):
             buffer="game",
         )
         self.refresh_action_menus()
-        self._finish_game(self.build_game_result())
+        self.finish_game(self.build_game_result())
 
     def on_tick(self):
         if self.phase in ("waiting", "finished"):
@@ -898,7 +901,7 @@ class BastaGame(Game):
                 "winner_score": winner.total_points if winner else 0,
                 "final_scores": scores,
                 RATING_COMPETITORS_KEY: rating_competitors_from_scores(
-                    [(p.id, p.total_points) for p in active]
+                    [([p.id], p.total_points) for p in active]
                 ),
                 "rounds_played": self.round,
                 "mode": self.options.mode,

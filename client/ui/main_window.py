@@ -1504,6 +1504,60 @@ class MainWindow(wx.Frame):
         self.history_buffer_label.SetName(label)
         self.main_panel.Layout()
 
+    def _announce_history(self, text, *, interrupt):
+        """Send both channels to one reader for this announcement only."""
+        # Only queue reentrant reader callbacks, never future UI actions.
+        # Bound both storage and work if the reader calls back indefinitely.
+        limit = 32
+        pending = getattr(self, "_history_pending", None)
+        if pending is not None:
+            if interrupt:
+                pending.clear()
+            if len(pending) < limit:
+                pending.append((text, interrupt))
+            return
+
+        pending = self._history_pending = [(text, interrupt)]
+
+        def superseded():
+            # A new explicit command, such as mute, replaces all pending work.
+            return bool(pending and pending[0][1])
+
+        try:
+            # Reserve one last dispatch for an explicit command (e.g. mute)
+            # that supersedes the final ordinary message. Never extend it again.
+            for index in range(limit + 1):
+                if not pending or (index == limit and not superseded()):
+                    return
+                text, interrupt = pending.pop(0)
+
+                # Auto.output() in accessible-output2 0.17 only forwards speech.
+                # Retry lookup once, before either channel receives any text.
+                output = None
+                for _attempt in range(2):
+                    try:
+                        output = self.speaker.get_first_available_output()
+                        break
+                    except Exception:
+                        if superseded():
+                            break
+                if output is None or superseded():
+                    continue
+
+                try:
+                    output.speak(text, interrupt=interrupt)
+                except Exception:
+                    pass  # A failed speech request must not block braille.
+                if superseded():
+                    continue
+                try:
+                    output.braille(text)
+                except Exception:
+                    pass  # Never replay speech or log private text.
+        finally:
+            pending.clear()
+            del self._history_pending
+
     def on_buffer_mute_toggle(self, event):
         """Handle F4 to toggle mute for current buffer."""
         buffer_name = self.buffer_system.get_current_buffer_name()
@@ -1511,7 +1565,7 @@ class MainWindow(wx.Frame):
             return
         if not self.buffer_system.toggle_mute(buffer_name):
             localized_name = self._get_localized_buffer_name(buffer_name)
-            self.speaker.speak(
+            self._announce_history(
                 Localization.get(
                     "history-buffer-muted-by-all", name=localized_name
                 ),
@@ -1527,7 +1581,10 @@ class MainWindow(wx.Frame):
         # Announce mute status
         localized_name = self._get_localized_buffer_name(buffer_name)
         status = Localization.get("main-status-muted") if is_muted else Localization.get("main-status-unmuted")
-        self.speaker.speak(Localization.get("main-buffer-status", name=localized_name, status=status), interrupt=True)
+        self._announce_history(
+            Localization.get("main-buffer-status", name=localized_name, status=status),
+            interrupt=True,
+        )
 
     def _announce_buffer_info(self):
         """Announce current buffer information (matches Legends format)."""
@@ -1538,13 +1595,18 @@ class MainWindow(wx.Frame):
         localized_name = self._get_localized_buffer_name(name)
         
         # Format: "{name}{mute_status}. {count} items"
-        self.speaker.speak(Localization.get("main-buffer-info", name=localized_name, status=mute_status, count=count), interrupt=True)
+        self._announce_history(
+            Localization.get(
+                "main-buffer-info", name=localized_name, status=mute_status, count=count
+            ),
+            interrupt=True,
+        )
 
     def _announce_current_message(self):
         """Announce the current message in the buffer (matches Legends format)."""
         buffer_name = self.buffer_system.get_current_buffer_name()
         if self.buffer_system.is_effectively_muted(buffer_name):
-            self.speaker.speak(
+            self._announce_history(
                 Localization.get(
                     "history-buffer-muted-empty",
                     name=self._get_localized_buffer_name(buffer_name),
@@ -1554,10 +1616,10 @@ class MainWindow(wx.Frame):
             return
         item = self.buffer_system.get_current_item()
         if item:
-            # Just speak the message text, no position info
-            self.speaker.speak(item["text"], interrupt=True)
+            # Announce only the message text, without position information.
+            self._announce_history(item["text"], interrupt=True)
         else:
-            self.speaker.speak(Localization.get("main-buffer-empty"), interrupt=True)
+            self._announce_history(Localization.get("main-buffer-empty"), interrupt=True)
 
     def _refresh_history_text_from_current_buffer(
         self, *, caret_distance_from_end=None
@@ -2038,12 +2100,12 @@ class MainWindow(wx.Frame):
         store_in_history=True,
     ):
         """
-        Add text to the history window and optionally speak it.
+        Add text to the history window and optionally announce it.
 
         Args:
             text: The message to add
             buffer_name: Which buffer to add to (default: "misc")
-            speak_aloud: Whether to speak the text aloud (default: True)
+            speak_aloud: Whether to announce through speech and braille (default: True)
             store_in_history: Whether to retain and display the text in history.
         """
         if store_in_history:
@@ -2085,10 +2147,7 @@ class MainWindow(wx.Frame):
                     self._scroll_history_to_latest()
 
         if speak_aloud and not self._is_message_muted_for_history(buffer_name):
-            try:
-                self.speaker.speak(text, interrupt=False)
-            except Exception:
-                pass
+            self._announce_history(text, interrupt=False)
 
     # List/Edit mode switching methods
 
